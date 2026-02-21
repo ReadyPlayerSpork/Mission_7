@@ -1,0 +1,21 @@
+For your mission, we will finish building the Joel Hilton Movie
+Collection app.
+We want to give Joel the ability to:
+• See a list of all the movies in his collection
+• Update movies in his collection
+• Delete movies from his collection
+Use Bootstrap to give the table a more professional look.
+
+The app will use the attached database (that has the entire collection in it):
+Joel Hilton Movie Collection.sqlite
+
+(NOTE: The database will not match exactly what you had set up in your app, so
+you’ll need to make adjustments as necessary to get it to run correctly.)
+Do not allow a movie to be entered into the database unless has all these required
+fields (Title, Year, Edited, CopiedToPlex). The user should also not be allowed to
+enter a year lower than 1888 (the year the first movie came out.)
+As always, write good code (use indentation, commenting, whitespace, descriptive
+variable names, etc.)
+
+This code will be used as an answer key for an assignment for college students learning C# development.
+Include code comments highlighting code blocks which make CRUD functional on the website.

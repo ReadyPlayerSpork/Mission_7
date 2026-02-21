@@ -1,0 +1,91 @@
+@*
+   @model declares the type of data this view receives from the controller.
+   The controller passed a list of movies (IEnumerable<Movie>), so we can loop over Model and display each one.
+*@
+@model IEnumerable<Mission_7.Models.Movie>
+@{
+    ViewData["Title"] = "View Collection";
+}
+
+<h1 class="display-4">Movie Collection</h1>
+
+@* TempData is set in the controller after a Create, Update, or Delete operation. We show it once, then it clears automatically. *@
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+@* "Add Movie" button links to the Create action. *@
+<p class="mt-3">
+    <a asp-action="Add" class="btn btn-primary">Add Movie</a>
+</p>
+
+@* Model.Any() is true if there is at least one movie in the list. *@
+@if (Model.Any())
+{
+    <div class="table-responsive mt-4">
+        @*
+            Bootstrap classes applied for a professional look:
+            - table: base Bootstrap table styles
+            - table-striped: alternating row colors for readability
+            - table-hover: highlights a row when the user hovers over it
+            - table-bordered: adds borders around all cells
+            - table-sm: reduces cell padding for a compact view
+        *@
+        <table class="table table-cinema align-middle">
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Title</th>
+                    <th>Year</th>
+                    <th>Director</th>
+                    <th>Rating</th>
+                    <th>Edited</th>
+                    <th>Copied to Plex</th>
+                    <th>Lent To</th>
+                    <th>Notes</th>
+                    @* Actions column holds the Edit and Delete links for each row. *@
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @* foreach loops over each movie in the list, rendering one <tr> per movie. *@
+                @foreach (var movie in Model)
+                {
+                    <tr>
+                        @* movie.Category is a navigation property; .CategoryName gives us the text label. *@
+                        <td>@(movie.Category?.CategoryName ?? "—")</td>
+                        <td>@movie.Title</td>
+                        <td>@movie.Year</td>
+                        <td>@(movie.Director ?? "—")</td>
+                        <td>@(movie.Rating ?? "—")</td>
+                        @* bool fields: display "Yes" or "No" instead of True/False. *@
+                        <td>@(movie.Edited ? "Yes" : "No")</td>
+                        <td>@(movie.CopiedToPlex ? "Yes" : "No")</td>
+                        <td>@(movie.LentTo ?? "—")</td>
+                        <td>@(movie.Notes ?? "—")</td>
+                        <td class="text-center">
+                            @*
+                                UPDATE link: passes the movie's primary key (MovieId) as the "id" route parameter.
+                                This calls MoviesController.Edit(int id) [HttpGet].
+                            *@
+                            <a asp-action="Edit" asp-route-id="@movie.MovieId" class="btn btn-sm btn-cinema-edit me-2">Edit</a>
+                            @*
+                                DELETE link: passes MovieId so the controller can look up and confirm the correct movie.
+                                This calls MoviesController.Delete(int id) [HttpGet] which shows a confirmation page.
+                            *@
+                            <a asp-action="Delete" asp-route-id="@movie.MovieId" class="btn btn-sm btn-cinema-delete">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+else
+{
+    <p class="text-muted mt-4">No movies in the collection yet. <a asp-action="Add">Add one</a>.</p>
+}
